@@ -1,0 +1,65 @@
+.lg { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 1fr; background: #eef2fb; }
+
+/* Panneau gauche */
+.lg-left {
+  position: relative; color: #fff; padding: 56px 64px; display: flex; flex-direction: column;
+  background:
+    linear-gradient(90deg,rgba(10,47,107,0.95) 0%,rgba(10,47,107,0.6) 100% ),
+    url('/campus.jpg') center bottom / cover no-repeat, #0a2f6b;
+  clip-path: ellipse(94% 100% at 0% 50%);
+}
+.lg-brand { display: flex; align-items: center; gap: 18px; color: #fff; }
+.lg-brand b { display: block; font-size: 2.4rem; letter-spacing: 1px; line-height: 1; }
+.lg-brand span { font-size: 1rem; line-height: 1.3; }
+.lg-bar { width: 80px; height: 4px; background: #e9a82c; border-radius: 4px; margin: 28px 0 36px; }
+.lg-left h1 { font-size: clamp(2rem, 3.4vw, 3rem); line-height: 1.1; margin: 0 0 18px; }
+.lg-left h1 em { font-style: normal; color: #e9a82c; font-size: 1.25em; }
+.lg-left p { font-size: 1.15rem; max-width: 24ch; line-height: 1.4; }
+.lg-values { margin-top: auto; display: flex; align-items: center; gap: 12px; letter-spacing: 1px; }
+
+/* Carte droite */
+.lg-right { display: grid; place-items: center; padding: 24px; }
+.lg-card {
+  position: relative; width: 100%; max-width: 560px; background: #fff; border-radius: 32px;
+  padding: 72px 48px 36px; box-shadow: 0 20px 50px #0d2a5a22;
+}
+.lg-cap {
+  position: absolute; top: -44px; left: 50%; transform: translateX(-50%);
+  width: 88px; height: 88px; border-radius: 50%; background: #f0f4fc; color: #0a2f6b;
+  display: grid; place-items: center; box-shadow: 0 6px 20px #0d2a5a18;
+}
+.lg-card h2 { text-align: center; font-size: 2rem; color: #0a1f44; margin: 0 0 28px; }
+.lg-card label { display: flex; align-items: center; gap: 10px; font-weight: 700; color: #0a1f44; margin: 18px 0 8px; }
+.lg-card label svg { color: #0d47a1; }
+.lg-card input {
+  width: 100%; margin: 0; padding: 15px 18px; font: inherit; font-size: 1.05rem; color: #0a1f44;
+  background: #fff; border: 1.5px solid #cfd9ea; border-radius: 14px;
+}
+.lg-card input:focus-visible { outline: 3px solid #1e88e544; border-color: #1e88e5; }
+.lg-pw { position: relative; }
+.lg-pw input { padding-right: 52px; }
+.lg-pw button {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  border: 0; background: none; color: #0d47a1; cursor: pointer; padding: 8px; border-radius: 8px;
+}
+.lg-err { color: #b42318; margin: 14px 0 0; font-weight: 600; }
+.lg-submit {
+  width: 100%; margin-top: 26px; padding: 16px; border: 0; border-radius: 16px; cursor: pointer;
+  background: #0a2f6b; color: #fff; font: inherit; font-size: 1.15rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+}
+.lg-submit:hover { background: #0d47a1; }
+.lg-submit:focus-visible { outline: 3px solid #1e88e555; outline-offset: 2px; }
+.lg-help { display: flex; align-items: center; gap: 16px; margin: 26px 0 14px; color: #0a1f44; font-weight: 600; }
+.lg-help::before, .lg-help::after { content: ''; flex: 1; height: 1px; background: #d6deec; }
+.lg-contact { display: flex; align-items: center; justify-content: center; gap: 10px; color: #0d47a1; font-weight: 700; text-decoration: none; }
+.lg-contact:hover { text-decoration: underline; }
+
+/* Mobile : le panneau bleu devient un bandeau */
+@media (max-width: 860px) {
+  .lg { grid-template-columns: 1fr; }
+  .lg-left { padding: 28px 24px 64px; clip-path: none; }
+  .lg-bar, .lg-left h1, .lg-left p, .lg-values { display: none; }
+  .lg-right { margin-top: -40px; padding: 0 16px 32px; }
+  .lg-card { padding: 64px 24px 28px; }
+}
