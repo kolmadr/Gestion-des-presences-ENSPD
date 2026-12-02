@@ -16,5 +16,4 @@ Comptes de démo (mot de passe : 1234) :
 - `src/components/` : Navbar, Modal, Badge, JustifList (réutilisés)
 - `src/pages/` : une page par écran ; `App.jsx` associe chaque rôle à ses onglets
 
-## À faire (répartition possible en branches)
-Pages Cours, Emploi du temps, Utilisateurs, Pédagogie (placeholders), graphiques du dashboard, pièce jointe des justifications, tests.
+
