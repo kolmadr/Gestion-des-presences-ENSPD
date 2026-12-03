@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useAuth } from '../context/AuthContext.jsx';
 import { get, update, nom, fdate } from '../services/db.js';
 import JustifList from '../components/JustifList.jsx';
+import Icone from '../components/Icone.jsx';
 
 export default function Validations() {
   const { user } = useAuth();
@@ -12,8 +13,13 @@ export default function Validations() {
   const decider = (id, v) => { update((d) => { d.pointages.find((p) => p.id === id).valide = v; }); refresh((n) => n + 1); };
   return (
     <>
-      <h1>Centre de validations</h1>
-      <p className="muted">Justifications qui vous sont adressées et heures déclarées par les enseignants.</p>
+      <section className="entete-simple">
+        <span className="entete-icone clair"><Icone nom="valid" /></span>
+        <div className="entete-titre">
+          <h1>Centre de validations</h1>
+          <p>Justifications qui vous sont adressées et heures déclarées par les enseignants.</p>
+        </div>
+      </section>
       <div className="tabs"><button className={tab === 'justifs' ? 'active' : ''} onClick={() => setTab('justifs')}>Justifications étudiants</button>
         <button className={tab === 'pointages' ? 'active' : ''} onClick={() => setTab('pointages')}>Pointages enseignants ({aValider.length})</button></div>
       {tab === 'justifs' ? <JustifList destId={user.id} /> : (

@@ -268,17 +268,14 @@ blockquote { margin:10px 0; padding:10px 14px; background:#f3f5f9; border-left:3
 }
 /*pointage*/
 .pointage {
-  background: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 100%);
-  border: 0;
-  border-radius: 16px;
-  padding: 18px;
-  color: #fff;
-  box-shadow: 0 8px 20px #5b21b64d;
+  background: linear-gradient(135deg, #0e7490 0%, #22b8cf 100%);
+  border: 0; border-radius: 16px; padding: 18px; color: #fff;
+  box-shadow: 0 8px 20px #0e749044;
 }
 .pointage > b { display: block; font-size: 1.1rem; letter-spacing: .3px; color: #fff; }
-.pointage label { display: block; margin-top: 12px; font-size: .85rem; font-weight: 600; color: #ede9fe; }
+.pointage label { display: block; margin-top: 12px; font-size: .85rem; font-weight: 600; color: #e0f7fa; }
 .pointage select, .pointage input {
-  background: #fff; color: #3b0764; font-weight: 600;
+  background: #fff; color: #134e5e; font-weight: 600;
   border: 0; border-radius: 10px; padding: 11px 12px;
 }
 .pointage .heures-calc {
@@ -286,13 +283,32 @@ blockquote { margin:10px 0; padding:10px 14px; background:#f3f5f9; border-left:3
   color: #fff; margin: 16px 0 8px;
 }
 .pointage .heures-calc b { color: #fff; font-size: 1.6rem; }
-.pointage small, .pointage .muted { color: #ede9fe; }
+.pointage small, .pointage .muted { color: #e0f7fa; }
+
 /* Photo des justifications */
 .photo-apercu { display:flex; align-items:center; gap:12px; margin:10px 0; }
 .photo-apercu img { width:96px; height:96px; object-fit:cover; border-radius:10px; border:1px solid var(--line); }
 .photo-mini { max-width:100%; max-height:160px; border-radius:10px; }
 .justif-photo { width:56px; height:56px; object-fit:cover; border-radius:8px; margin-left:auto; cursor:zoom-in; }
 .photo-grande { display:block; max-width:100%; max-height:70vh; margin:0 auto; border-radius:10px; }
+/* Utilisateurs : bouton « Voir le dashboard » */
+.btn-voir { display:inline-flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--navy); color:var(--navy); border-radius:999px; padding:8px 16px; transition:all .2s ease; }
+.btn-voir .icone { width:18px; height:18px; }
+.btn-voir:hover { background:linear-gradient(135deg,#0d52c4,#22b8cf); border-color:transparent; color:#fff; transform:translateY(-1px); box-shadow:0 6px 14px #0d52c444; }
+.btn-voir:active { transform:none; }
+.presences tbody tr:hover { background:#f3f7fe; }
+/* En-têtes simples : même fond que « Mes cours » */
+.entete-simple {
+  display:flex; align-items:center; gap:24px; flex-wrap:wrap; padding:24px; border-radius:16px;
+  background:linear-gradient(90deg,#eaf1fd 35%,#eaf1fd99), url('/campus.jpg') center/cover, #eaf1fd;
+}
+.entete-simple .entete-icone.clair { width:100px; height:100px; border-radius:16px; background:#06265c; color:#fff; }
+.entete-simple .entete-icone.clair .icone { width:56px; height:56px; }
+@media (max-width:600px) {
+  .entete, .entete-simple { padding:18px; gap:16px; }
+  .entete-icone, .entete-simple .entete-icone.clair { width:64px; height:64px; }
+  .entete-icone .icone, .entete-simple .entete-icone.clair .icone { width:36px; height:36px; }
+}
 
 
 

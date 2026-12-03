@@ -1,32 +1,72 @@
 import { useAuth } from '../context/AuthContext.jsx';
 import { get, nom } from '../services/db.js';
+import StatCard from '../components/StatCard.jsx';
 
-const Kpi = ({ label, valeur, note }) => <div className="card kpi"><span className="muted">{label}</span><b>{valeur}</b>{note && <small className="muted">{note}</small>}</div>;
+const part = (n, total) => (total ? Math.round((n / total) * 100) : 0);
 
 export default function Dashboard({ onNav }) {
   const { user } = useAuth();
   const db = get();
-  const pct = (list) => (list.length ? Math.round((list.filter((p) => p.statut !== 'absent').length / list.length) * 100) : 0);
-  let kpis;
-  if (user.role === 'etudiant') {
-    const mes = db.presences.filter((p) => p.etudiantId === user.id);
-    kpis = [['Taux de présence', `${pct(mes)}%`], ['Séances', mes.length], ['Absences', mes.filter((p) => p.statut === 'absent').length], ['Justifications en attente', db.justifications.filter((j) => j.etudiantId === user.id && j.statut === 'attente').length]];
-  } else if (user.role === 'enseignant') {
-    kpis = [['Mes cours', db.cours.filter((c) => c.enseignantId === user.id).length], ['Justifications à traiter', db.justifications.filter((j) => j.destinataireId === user.id && j.statut === 'attente').length]];
-  } else {
-    kpis = [['Taux global', `${pct(db.presences)}%`], ['Absences', db.presences.filter((p) => p.statut === 'absent').length], ['Enseignants', db.users.filter((u) => u.role === 'enseignant').length], ['Signalements non traités', db.signalements.filter((g) => !g.traite).length]];
-  }
+
+  const presents = db.presences.filter((p) => p.statut !== 'absent').length;
+  const absences = db.presences.length - presents;
+  const taux = part(presents, db.presences.length);
+  const nbEtudiants = db.users.filter((u) => u.role === 'etudiant').length;
+  const nbEnseignants = db.users.filter((u) => u.role === 'enseignant').length;
+  const signalAttente = db.signalements.filter((g) => !g.traite).length;
+  const pointagesAttente = db.pointages.filter((p) => p.valide === null).length;
+  const justifsAttente = db.justifications.filter((j) => j.destinataireId === user.id && j.statut === 'attente').length;
+
+  const tauxCours = (c) => {
+    const ids = new Set(db.seances.filter((s) => s.coursId === c.id).map((s) => s.id));
+    const p = db.presences.filter((x) => ids.has(x.seanceId));
+    return part(p.filter((x) => x.statut !== 'absent').length, p.length);
+  };
+
   return (
     <>
-      <h1>Bonjour, {nom(user)}</h1>
-      <div className="kpis">{kpis.map(([l, v]) => <Kpi key={l} label={l} valeur={v} />)}</div>
-      {user.role === 'admin' && (
-        <div className="card"><b>Taux de présence par cours</b>
-          {db.cours.map((c) => { const p = pct(db.presences.filter((x) => db.seances.find((s) => s.id === x.seanceId)?.coursId === c.id)); return (
+      <section className="banniere">
+        <h1>Bonjour, {nom(user)} 👋</h1>
+        <p>Bienvenue sur l'espace administration</p>
+        <p className="sous-titre">{nbEtudiants} étudiants · {nbEnseignants} enseignants · {db.cours.length} cours</p>
+      </section>
+
+      <div className="stats4">
+        <StatCard label="Taux de présence global" valeur={`${taux}%`} part={taux} couleur="bleu" />
+        <StatCard label="Enseignants" valeur={nbEnseignants} part={nbEnseignants ? 100 : 0} couleur="ciel" />
+        <StatCard label="Absences enregistrées" valeur={absences} part={part(absences, db.presences.length)} couleur="rouge" />
+        <StatCard label="Signalements non traités" valeur={signalAttente} part={part(signalAttente, db.signalements.length)} couleur="jaune" />
+      </div>
+
+      <div className="duo">
+        <div className="card">
+          <h2>Présence par cours</h2>
+          {db.cours.map((c) => { const p = tauxCours(c); return (
             <div className="bar" key={c.id}><span>{c.intitule}</span><div><i style={{ width: `${p}%` }} /></div><b>{p}%</b></div>); })}
-          <p className="muted small">Graphique simple en CSS : à remplacer par une vraie bibliothèque si besoin.</p></div>
-      )}
-      {user.role === 'admin' && <div className="card"><b>Actions requises</b><div className="actions"><button className="btn outline" onClick={() => onNav('valid')}>Traiter les validations</button><button className="btn outline" onClick={() => onNav('signal')}>Consulter les signalements</button><button className="btn outline" onClick={() => onNav('users')}>Consulter les dashboards</button></div></div>}
+        </div>
+        <div className="card">
+          <h2>À traiter</h2>
+          {[
+            ['Pointages des enseignants', pointagesAttente, 'valid'],
+            ['Signalements non traités', signalAttente, 'signal'],
+            ["Justifications qui vous sont adressées", justifsAttente, 'valid'],
+          ].map(([l, n, page]) => (
+            <div className="row seance" key={l}>
+              <span><b>{l}</b><br /><small className="muted">{n > 0 ? `${n} en attente` : 'Rien à traiter'}</small></span>
+              <button className="lien" onClick={() => onNav(page)}>Ouvrir →</button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rappel row">
+        <span><b>Gardez un œil sur l'activité</b><br />Validez les pointages, traitez les signalements et consultez les dashboards des utilisateurs.</span>
+        <span className="actions">
+          <button className="btn outline" onClick={() => onNav('valid')}>Validations</button>
+          <button className="btn outline" onClick={() => onNav('signal')}>Signalements</button>
+          <button className="btn primary" onClick={() => onNav('users')}>Utilisateurs →</button>
+        </span>
+      </div>
     </>
   );
 }

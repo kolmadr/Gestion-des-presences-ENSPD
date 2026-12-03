@@ -18,8 +18,8 @@ export default function MesCours({ onNav }) {
 
   return (
     <>
-      <section className="entete-simple">
-        <span className="entete-icone clair"><Icone nom="cours" /></span>
+      <section className="entete">
+        <span className="entete-icone "><Icone nom="cours" /></span>
         <div className="entete-titre">
           <h1>Mes cours</h1>
           <p>{mes.length} cours dispensés cette année.</p>

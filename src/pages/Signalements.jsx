@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { get, update, nom, fdate } from '../services/db.js';
+import Icone from '../components/Icone.jsx';
 
 export default function Signalements() {
   const [, refresh] = useState(0);
@@ -9,8 +10,13 @@ export default function Signalements() {
   const marquer = (id) => { update((d) => { d.signalements.find((g) => g.id === id).traite = true; }); refresh((n) => n + 1); };
   return (
     <>
-      <h1>Signalements &amp; Impressions</h1>
-      <p className="muted">Messages transmis par les étudiants. <b>{db.signalements.filter((g) => !g.traite).length} non traités.</b></p>
+      <section className="entete-simple">
+        <span className="entete-icone clair"><Icone nom="signal" /></span>
+        <div className="entete-titre">
+          <h1>Signalements &amp; Impressions</h1>
+          <p>Messages transmis par les étudiants. <b>{db.signalements.filter((g) => !g.traite).length} non traités.</b></p>
+        </div>
+      </section>
       <select value={filtre} onChange={(e) => setFiltre(e.target.value)}><option value="">Tous les messages</option><option value="signalement">Signalements</option><option value="impression">Impressions</option></select>
       {liste.map((g) => { const e = db.users.find((u) => u.id === g.etudiantId); return (
         <div className={`card msg ${g.type} ${g.traite ? 'done' : ''}`} key={g.id}>

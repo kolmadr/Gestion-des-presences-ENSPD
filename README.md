@@ -13,7 +13,7 @@ Comptes de démo (mot de passe : 1234) :
 ## Structure
 - `src/services/db.js` : données de départ + accès localStorage (seul endroit qui touche au stockage)
 - `src/context/AuthContext.jsx` : connexion / déconnexion
-- `src/components/` : Navbar, Modal, Badge, JustifList (réutilisés)
+- `src/components/` : siderbar,Topbar, Modal, Badge, JustifList (réutilisés)
 - `src/pages/` : une page par écran ; `App.jsx` associe chaque rôle à ses onglets
 
 
