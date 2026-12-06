@@ -1,25 +1,4 @@
-/*import { createContext, useContext, useState } from 'react';
-import { get } from '../services/db.js';
 
-const Ctx = createContext(null);
-export const useAuth = () => useContext(Ctx);
-
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    const id = localStorage.getItem('enspd_user');
-    return id ? get().users.find((u) => u.id === id) || null : null;
-  });
-  const login = (identifiant, motDePasse) => {
-    const id = identifiant.trim().toLowerCase();
-    const u = get().users.find((x) => (x.matricule.toLowerCase() === id || x.email === id) && x.motDePasse === motDePasse);
-    if (!u) return false;
-    localStorage.setItem('enspd_user', u.id);
-    setUser(u);
-    return true;
-  };
-  const logout = () => { localStorage.removeItem('enspd_user'); setUser(null); };
-  return <Ctx.Provider value={{ user, login, logout }}>{children}</Ctx.Provider>;
-}*/
 import { createContext, useContext, useState } from 'react';
 import { get } from '../services/db.js';
 
@@ -36,7 +15,11 @@ export function AuthProvider({ children }) {
 
   const login = (identifiant, motDePasse) => {
     const id = identifiant.trim().toLowerCase();
-    const u = get().users.find((x) => (x.matricule.toLowerCase() === id || x.email === id) && x.motDePasse === motDePasse);
+    const u = get().users.find((x) =>
+  x.motDePasse === motDePasse &&
+  (x.role === 'etudiant' ? x.matricule.toLowerCase() === id : x.email === id)
+);
+
     if (!u) return false;
     localStorage.setItem('enspd_user', u.id);
     setVueId(null);

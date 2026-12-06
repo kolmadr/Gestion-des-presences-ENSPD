@@ -22,7 +22,7 @@ export default function Validations() {
       </section>
       <div className="tabs"><button className={tab === 'justifs' ? 'active' : ''} onClick={() => setTab('justifs')}>Justifications étudiants</button>
         <button className={tab === 'pointages' ? 'active' : ''} onClick={() => setTab('pointages')}>Pointages enseignants ({aValider.length})</button></div>
-      {tab === 'justifs' ? <JustifList destId={user.id} /> : (
+      {tab === 'justifs' ? <JustifList destId={db.users.filter((u) => u.role === 'admin').map((u) => u.id)} /> : (
         <div className="card"><table><thead><tr><th>Enseignant</th><th>Séance</th><th>Heures</th><th>Statut</th><th>Actions</th></tr></thead><tbody>
           {db.pointages.length === 0 && <tr><td colSpan="5" className="muted">Aucun pointage déclaré pour le moment.</td></tr>}
           {db.pointages.map((p) => { const s = db.seances.find((x) => x.id === p.seanceId); return (

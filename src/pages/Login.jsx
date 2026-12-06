@@ -18,7 +18,7 @@ export default function Login() {
   const submit = (e) => {
     e.preventDefault();
     if (!id || !pw) return setErr('Renseignez votre matricule et votre mot de passe.');
-    if (!login(id, pw)) setErr('Matricule ou mot de passe incorrect.');
+    if (!login(id, pw)) setErr('Identifiant ou mot de passe incorrect.');
   };
 
   return (
@@ -28,7 +28,7 @@ export default function Login() {
           <Cap size={56} />
           <div>
             <b>ENSPD</b>
-            <span>École Nationale Supérieure<br />Polytechnique de Douala</span>
+            <span>École Nationale supérieure<br />Polytechnique de Douala</span>
           </div>
         </div>
         <div className="lg-bar" />

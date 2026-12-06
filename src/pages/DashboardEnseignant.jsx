@@ -38,44 +38,57 @@ export default function DashboardEnseignant({ onNav }) {
       <section className="banniere">
         <h1>Bonjour, {nom(user)} 👋</h1>
         <p>Bienvenue sur votre espace enseignant</p>
-        <p className="sous-titre">{mesCours.length} cours · {nbEtudiants} étudiants{classes && ` · ${classes}`}</p>
+        <p className="sous-titre">
+          {mesCours.length === 0
+            ? 'Aucun cours pour le moment'
+            : `${mesCours.length} cours · ${nbEtudiants} étudiants${classes ? ` · ${classes}` : ''}`}
+        </p>
       </section>
 
-      <div className="stats4">
-        <StatCard label="Taux de présence" valeur={`${taux}%`} part={taux} couleur="bleu" />
-        <StatCard label="Heures effectuées" valeur={`${nbHeures} h`} part={part(nbHeures, heuresPrevues)} couleur="ciel" />
-        <StatCard label="Absences constatées" valeur={absents} part={part(absents, pres.length)} couleur="rouge" />
-        <StatCard label="Justifications à traiter" valeur={attente} part={part(attente, adressees.length)} couleur="jaune" />
-      </div>
-
-      <div className="duo">
+      {mesCours.length === 0 ? (
         <div className="card">
-          <div className="row"><h2>Prochaines séances</h2><button className="lien" onClick={() => onNav('cours')}>Voir mes cours →</button></div>
-          {prochaines.length === 0 && <p className="muted">Aucune séance à venir.</p>}
-          {prochaines.map((s) => {
-            const c = mesCours.find((x) => x.id === s.coursId);
-            return (
-              <div className="row seance" key={s.id}>
-                <span><b>{c.intitule}</b> <span className="badge">{db.classes.find((k) => k.id === c.classeId)?.nom}</span><br /><small className="muted">{jour(s.date)} • {s.debut} - {s.fin}</small></span>
-                <span className="badge">{s.salle}</span>
-              </div>
-            );
-          })}
+          <h2>Pas encore de cours</h2>
+          <p className="muted">Aucun cours ne vous a encore été attribué. Il apparaîtra ici dès que l'administration vous l'aura affecté.</p>
         </div>
-        <div className="card">
-          <h2>Présence par cours</h2>
-          {mesCours.map((c) => { const p = tauxCours(c); return (
-            <div className="bar" key={c.id}><span>{c.intitule}</span><div><i style={{ width: `${p}%` }} /></div><b>{p}%</b></div>); })}
-        </div>
-      </div>
+      ) : (
+        <>
+          <div className="stats4">
+            <StatCard label="Taux de présence" valeur={`${taux}%`} part={taux} couleur="bleu" />
+            <StatCard label="Heures effectuées" valeur={`${nbHeures} h`} part={part(nbHeures, heuresPrevues)} couleur="ciel" />
+            <StatCard label="Absences constatées" valeur={absents} part={part(absents, pres.length)} couleur="rouge" />
+            <StatCard label="Justifications à traiter" valeur={attente} part={part(attente, adressees.length)} couleur="jaune" />
+          </div>
 
-      <div className="rappel row">
-        <span><b>{attente > 0 ? `${attente} justification${attente > 1 ? 's' : ''} en attente` : 'Rien à traiter pour le moment'}</b><br />Faites l'appel de vos séances et répondez aux justifications des étudiants.</span>
-        <span className="actions">
-          <button className="btn outline" onClick={() => onNav('appel')}>Faire l'appel</button>
-          <button className="btn primary" onClick={() => onNav('justifs')}>Justifications →</button>
-        </span>
-      </div>
+          <div className="duo">
+            <div className="card">
+              <div className="row"><h2>Prochaines séances</h2><button className="lien" onClick={() => onNav('cours')}>Voir mes cours →</button></div>
+              {prochaines.length === 0 && <p className="muted">Aucune séance à venir.</p>}
+              {prochaines.map((s) => {
+                const c = mesCours.find((x) => x.id === s.coursId);
+                return (
+                  <div className="row seance" key={s.id}>
+                    <span><b>{c.intitule}</b> <span className="badge">{db.classes.find((k) => k.id === c.classeId)?.nom}</span><br /><small className="muted">{jour(s.date)} • {s.debut} - {s.fin}</small></span>
+                    <span className="badge">{s.salle}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <div className="card">
+              <h2>Présence par cours</h2>
+              {mesCours.map((c) => { const p = tauxCours(c); return (
+                <div className="bar" key={c.id}><span>{c.intitule}</span><div><i style={{ width: `${p}%` }} /></div><b>{p}%</b></div>); })}
+            </div>
+          </div>
+
+          <div className="rappel row">
+            <span><b>{attente > 0 ? `${attente} justification${attente > 1 ? 's' : ''} en attente` : 'Rien à traiter pour le moment'}</b><br />Faites l'appel de vos séances et répondez aux justifications des étudiants.</span>
+            <span className="actions">
+              <button className="btn outline" onClick={() => onNav('appel')}>Faire l'appel</button>
+              <button className="btn primary" onClick={() => onNav('justifs')}>Justifications →</button>
+            </span>
+          </div>
+        </>
+      )}
     </>
   );
 }

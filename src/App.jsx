@@ -16,11 +16,10 @@ import Appel from './pages/Appel.jsx';
 import JustificationsEnseignant from './pages/JustificationsEnseignant.jsx';
 import Validations from './pages/Validations.jsx';
 import Signalements from './pages/Signalements.jsx';
-import Placeholder from './pages/Placeholder.jsx';
+import Pedagogie from './pages/Pedagogie.jsx';
 import DashboardEnseignant from './pages/DashboardEnseignant.jsx';
 import MesCours from './pages/MesCours.jsx';
 
-const P = (titre) => () => <Placeholder titre={titre} />;
 const dash = { key: 'dashboard', label: 'Dashboard', Page: Dashboard };
 
 const ROUTES = {
@@ -39,7 +38,10 @@ const ROUTES = {
     { key: 'profil', label: 'Mon profil', Page: Profil },
   ],
 
-  admin: [dash, { key: 'users', label: 'Utilisateurs', Page: Utilisateurs }, { key: 'peda', label: 'Pédagogie', Page: P('Filières, classes et cours') }, { key: 'valid', label: 'Validations', Page: Validations }, { key: 'signal', label: 'Signalements', Page: Signalements }],
+  admin: [dash, { key: 'users', label: 'Utilisateurs', Page: Utilisateurs }, 
+    { key: 'peda', label: 'Pédagogie', Page: Pedagogie }, 
+    { key: 'valid', label: 'Validations', Page: Validations }, 
+    { key: 'signal', label: 'Signalements', Page: Signalements }],
 };
 
 export default function App() {
@@ -49,10 +51,7 @@ export default function App() {
   // On repart du tableau de bord à chaque changement d'utilisateur ou de vue.
   useEffect(() => { setPage('dashboard'); }, [user?.id]);
 
-  /*const { user } = useAuth();
-  const [page, setPage] = useState('dashboard');
-  const [menu, setMenu] = useState(() => window.innerWidth > 800);
-  useEffect(() => { if (!user) setPage('dashboard'); }, [user]);*/
+  
   if (!user) return <Login />;
   const items = ROUTES[user.role];
   const { Page, key } = items.find((i) => i.key === page) || items[0];

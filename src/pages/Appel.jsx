@@ -28,6 +28,9 @@ export default function Appel() {
   };
 
   const [sid, setSid] = useState(seances[0]?.id || '');
+  const [cid, setCid] = useState(seances[0]?.coursId || '');                 
+  const seancesDuCours = seances.filter((s) => s.coursId === cid);          
+
   const seance = seances.find((s) => s.id === sid);
   const [b, setB] = useState(() => (seance ? brouillonDe(seance) : null));
   const [rech, setRech] = useState('');
@@ -37,6 +40,16 @@ export default function Appel() {
  const [pageEt, setPageEt] = useState(0);
 
   if (!seance || !b) return <p className="muted">Aucune séance passée associée à vos cours.</p>;
+  const changerCours = (id) => {
+  const premiere = seances.find((s) => s.coursId === id);   // séance la plus récente de ce cours
+  if (!premiere || id === cid) return;
+  if (b.modifie && !window.confirm('Abandonner les modifications non enregistrées ?')) return;
+  setCid(id);
+  setSid(premiere.id);
+  setMsg(''); setRech(''); setFiltre(''); setPageEt(0);
+  setB(brouillonDe(premiere));
+};
+
 
   const cours = coursDe(seance);
   const classe = db.classes.find((k) => k.id === cours.classeId);
@@ -98,14 +111,25 @@ const affiches = visibles.slice(pageCourante * PAGE, (pageCourante + 1) * PAGE);
       </section>
 
       <div className="card appel-seance">
-        <label className="appel-choix">Séance
-          <select value={sid} onChange={(e) => changerSeance(e.target.value)}>
-            {seances.map((s) => {
-              const c = coursDe(s);
-              return <option key={s.id} value={s.id}>{fdate(s.date)} {s.debut} · {c.intitule} · {db.classes.find((k) => k.id === c.classeId)?.nom}</option>;
-            })}
-          </select>
-        </label>
+        <div className="appel-choix-duo">
+  <label className="appel-choix">Cours
+    <select value={cid} onChange={(e) => changerCours(e.target.value)}>
+      {mesCours.filter((c) => seances.some((s) => s.coursId === c.id)).map((c) => (
+        <option key={c.id} value={c.id}>
+          {c.intitule} · {db.classes.find((k) => k.id === c.classeId)?.nom}
+        </option>
+      ))}
+    </select>
+  </label>
+  <label className="appel-choix">Séance
+    <select value={sid} onChange={(e) => changerSeance(e.target.value)}>
+      {seancesDuCours.map((s) => (
+        <option key={s.id} value={s.id}>{fdate(s.date)} · {s.debut} - {s.fin} · {s.salle}</option>
+      ))}
+    </select>
+  </label>
+</div>
+
         <div className="appel-infos">
           <span><small>Cours</small><b>{cours.intitule}</b></span>
           <span><small>Classe</small><b>{classe?.nom}</b></span>

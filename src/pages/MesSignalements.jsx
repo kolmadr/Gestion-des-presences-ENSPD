@@ -4,6 +4,15 @@ import { get, update, nom, fdate } from '../services/db.js';
 import ModalSignalement from '../components/ModalSignalement.jsx';
 import Icone from '../components/Icone.jsx';
 
+const barre = {
+  display: 'flex',
+  alignItems: 'center',
+  justifyContent: 'space-between',
+  gap: 12,
+  flexWrap: 'wrap',
+  margin: '6px 0 4px',
+};
+
 export default function MesSignalements() {
   const { user } = useAuth();
   const [, refresh] = useState(0);
@@ -25,10 +34,19 @@ export default function MesSignalements() {
           <h1>Signalements</h1>
           <p>Consultez l'état de vos signalements.</p>
         </div>
-        <button className="btn primary pilule avec-icone" onClick={() => setOuvert(true)}><Icone nom="plus" />Nouveau message</button>
       </section>
 
-      {liste.length === 0 && <p className="muted">Vous n'avez envoyé aucun message.</p>}
+      <div style={barre}>
+        <span className="muted">
+          {liste.length === 0 ? 'Aucun message envoyé' : `${liste.length} message${liste.length > 1 ? 's' : ''} envoyé${liste.length > 1 ? 's' : ''}`}
+        </span>
+        <button className="btn primary avec-icone" onClick={() => setOuvert(true)}><Icone nom="plus" />Nouveau message</button>
+      </div>
+
+      {liste.length === 0 && (
+        <div className="card"><p className="muted">Vous n'avez envoyé aucun message.</p></div>
+      )}
+
       {liste.map((g) => (
         <div className={`card msg ${g.type} carte-signal`} key={g.id}>
           <div>
@@ -42,6 +60,7 @@ export default function MesSignalements() {
           </div>
         </div>
       ))}
+
       {ouvert && <ModalSignalement user={user} onClose={() => setOuvert(false)} />}
     </div>
   );

@@ -17,7 +17,9 @@ export default function JustifList({ destId }) {
   const [tab, setTab] = useState('attente');
   const [vue,setVue]=useState(null);
   const db = get();
-  const all = db.justifications.filter((j) => j.destinataireId === destId);
+ const ids = [].concat(destId);
+  const all = db.justifications.filter((j) => ids.includes(j.destinataireId));
+
   const liste = all.filter((j) => j.statut === tab);
 
   // statut = 'attente' : annule la décision précédente.

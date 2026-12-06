@@ -309,7 +309,56 @@ blockquote { margin:10px 0; padding:10px 14px; background:#f3f5f9; border-left:3
   .entete-icone, .entete-simple .entete-icone.clair { width:64px; height:64px; }
   .entete-icone .icone, .entete-simple .entete-icone.clair .icone { width:36px; height:36px; }
 }
+/* Page Pédagogie */
+.peda-titre { margin:0; font-size:1.2rem; color:var(--navy-d); }
+.peda .pilule { padding:10px 20px; }
+.peda .bandeau-info { margin-top:0; }
+/*Appel+cours*/
+.appel-choix-duo { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media (max-width:600px) { .appel-choix-duo { grid-template-columns:1fr; } }
+/* Page Utilisateurs */
+.users .pilule { padding:10px 20px; }
+.rech-users { width:auto; flex:1; min-width:200px; margin:0; }
+.users .btn.danger { background:#dc2626; color:#fff; }
+.users .btn.danger:hover { background:#b91c1c; }
+.modal { max-height:90vh; overflow-y:auto; }
+/* Tableaux de gestion : colonnes alignées, sans débordement */
+.table-gestion { table-layout:fixed; width:100%; }
+.table-gestion th, .table-gestion td { padding:16px 12px; overflow-wrap:anywhere; vertical-align:middle; }
+.col-actions { width:88px; text-align:center !important; }
+.col-xs { width:84px; }
 
+/* Bouton « ⋯ » et menu */
+.btn-points { width:40px; height:40px; border:1px solid var(--line); border-radius:10px; background:#f3f6fc; color:var(--navy-d); font-size:1.4rem; line-height:1; cursor:pointer; display:inline-grid; place-items:center; }
+.btn-points:hover, .btn-points[aria-expanded="true"] { background:#e3ecfb; }
+.menu-fond { position:fixed; inset:0; z-index:40; }
+.menu-actions { position:fixed; z-index:41; min-width:210px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:6px; box-shadow:0 8px 30px #0d2a5a33; }
+.menu-actions button { display:flex; align-items:center; gap:10px; width:100%; border:0; background:none; padding:12px 14px; border-radius:8px; font:inherit; font-weight:600; color:var(--navy-d); text-align:left; cursor:pointer; }
+.menu-actions button:hover { background:#eef3fc; }
+.menu-actions button.danger { color:#dc2626; }
+.menu-actions button.danger:hover { background:#fde0de; }
+.menu-actions .icone { width:18px; height:18px; flex-shrink:0; }
 
+@media (max-width:600px) {
+  .cache-mobile { display:none; }            /* colonnes secondaires masquées sur téléphone */
+  .col-actions { width:64px; }
+  .table-gestion th, .table-gestion td { padding:14px 8px; }
+}
 
+/* Pédagogie : tableaux plus compacts */
+.peda .table-gestion th, .peda .table-gestion td { padding:9px 12px; }
+.peda .col-actions { width:72px; }
+.peda .col-xs { width:200px; }
+.peda .btn-points { width:36px; height:36px; }
+.peda .tabs { margin:10px 0; }
+@media (max-width:600px) {
+  .peda .table-gestion th, .peda .table-gestion td { padding:8px 6px; }
+  .peda .col-actions { width:56px; }
+}
+.peda .rech-users { padding:9px 12px; }
+
+/*historique*/
+.vide-presences { display:grid; justify-items:center; gap:8px; padding:40px 16px; text-align:center; color:var(--navy-d); }
+.vide-presences .icone { width:48px; height:48px; color:#0d5be1; }
+.vide-presences p { margin:0; max-width:420px; }
 

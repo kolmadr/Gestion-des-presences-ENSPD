@@ -15,7 +15,9 @@ export default function Dashboard({ onNav }) {
   const nbEnseignants = db.users.filter((u) => u.role === 'enseignant').length;
   const signalAttente = db.signalements.filter((g) => !g.traite).length;
   const pointagesAttente = db.pointages.filter((p) => p.valide === null).length;
-  const justifsAttente = db.justifications.filter((j) => j.destinataireId === user.id && j.statut === 'attente').length;
+  const idsAdmin = db.users.filter((u) => u.role === 'admin').map((u) => u.id);
+  const justifsAttente = db.justifications.filter((j) => idsAdmin.includes(j.destinataireId) && j.statut === 'attente').length;
+
 
   const tauxCours = (c) => {
     const ids = new Set(db.seances.filter((s) => s.coursId === c.id).map((s) => s.id));
