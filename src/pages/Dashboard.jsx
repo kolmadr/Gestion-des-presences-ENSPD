@@ -12,7 +12,18 @@ export default function Dashboard({ onNav }) {
   const absences = db.presences.length - presents;
   const taux = part(presents, db.presences.length);
   const nbEtudiants = db.users.filter((u) => u.role === 'etudiant').length;
-  const nbEnseignants = db.users.filter((u) => u.role === 'enseignant').length;
+  const enseignants = db.users.filter((u) => u.role === 'enseignant');
+  const nbEnseignants = enseignants.length;
+  const SEUIL = 70;  
+const alertes = db.users
+  .filter((u) => u.role === 'etudiant')
+  .map((u) => {
+    const p = db.presences.filter((x) => x.etudiantId === u.id);
+    const nbPresents = p.filter((x) => x.statut !== 'absent').length;
+    return { u, total: p.length, taux: part(nbPresents, p.length) };
+  })
+  .filter((a) => a.total > 0 && a.taux < SEUIL)
+  .sort((a, b) => a.taux - b.taux);
   const signalAttente = db.signalements.filter((g) => !g.traite).length;
   const pointagesAttente = db.pointages.filter((p) => p.valide === null).length;
   const idsAdmin = db.users.filter((u) => u.role === 'admin').map((u) => u.id);
@@ -60,6 +71,35 @@ export default function Dashboard({ onNav }) {
           ))}
         </div>
       </div>
+  
+<div className="card">
+  <h2>⚠️ Alertes d'absentéisme</h2>
+  <p className="muted">Étudiants sous les {SEUIL}% de présence</p>
+  {alertes.length === 0 ? (
+    <p className="muted">Aucun étudiant en alerte 🎉</p>
+  ) : (
+    alertes.map((a) => (
+      <div className="row seance" key={a.u.id}>
+        <span><b>{nom(a.u)}</b><br /><small className="muted">{a.total} séances suivies</small></span>
+        <b style={{ color: '#dc2626' }}>{a.taux}%</b>
+      </div>
+    ))
+  )}
+</div>
+
+<div className="card">
+  <h2>Liste des enseignants</h2>
+  {enseignants.length === 0 ? (
+    <p className="muted">Aucun enseignant enregistré</p>
+  ) : (
+    enseignants.map((e) => (
+      <div className="row seance" key={e.id}>
+        <span><b>{nom(e)}</b></span>
+      </div>
+    ))
+  )}
+  <button className="lien" onClick={() => onNav('users')}>Voir tous les utilisateurs →</button>
+</div>
 
       <div className="rappel row">
         <span><b>Gardez un œil sur l'activité</b><br />Validez les pointages, traitez les signalements et consultez les dashboards des utilisateurs.</span>
